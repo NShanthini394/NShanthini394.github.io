@@ -1,9 +1,9 @@
 /* =========================================================
-   Variables & Universal Theme Tokens (Light Mode Default)
+   Variables & Universal Theme Tokens (Cool Off-White Light Mode)
    ========================================================= */
 :root {
-    --bg-page: #ffffff;
-    --bg-alt: #f4f7f8;
+    --bg-page: #f8fafb;
+    --bg-alt: #eef4f6;
     --bg-card: #ffffff;
 
     --text-primary: #10242c;
@@ -14,20 +14,20 @@
     --accent-hover: #0b7f6f;
     --accent-soft: rgba(15, 157, 138, 0.12);
 
-    --border: #dfe8ec;
-    --border-strong: #c8d8df;
+    --border: #dae5ea;
+    --border-strong: #c2d4dc;
     --shadow-sm: 0 4px 16px rgba(12, 34, 42, 0.06);
     --shadow-md: 0 12px 30px rgba(12, 34, 42, 0.1);
 
     /* Navbar & Drawer (Light) */
-    --nav-bg: rgba(255, 255, 255, 0.92);
-    --nav-drawer-bg: #ffffff;
-    --nav-border: #dfe8ec;
+    --nav-bg: rgba(248, 250, 251, 0.92);
+    --nav-drawer-bg: #f8fafb;
+    --nav-border: #dae5ea;
     --nav-text: #10242c;
     --nav-text-muted: #4a606a;
-    --icon-btn-bg: #f4f7f8;
+    --icon-btn-bg: #ffffff;
     --icon-btn-hover-bg: #e7f0f2;
-    --icon-btn-border: #c8d8df;
+    --icon-btn-border: #c2d4dc;
     --icon-btn-color: #10242c;
 
     /* Hero Section (Light) */
@@ -48,13 +48,13 @@
     --status-dot: #0f9d8a;
     --status-dot-ring: rgba(15, 157, 138, 0.22);
 
-    --social-bg: rgba(255, 255, 255, 0.8);
-    --social-border: #c8d8df;
+    --social-bg: rgba(255, 255, 255, 0.85);
+    --social-border: #c2d4dc;
     --social-text: #27414b;
     --social-hover-text: #0b7f6f;
 
     /* Outline CTA Buttons on Hero & Contact (Light) */
-    --btn-outline-bg: rgba(255, 255, 255, 0.78);
+    --btn-outline-bg: rgba(255, 255, 255, 0.82);
     --btn-outline-border: #b5cbd3;
     --btn-outline-text: #10242c;
     --btn-outline-hover-bg: #ffffff;
@@ -82,8 +82,8 @@
     --contact-text: #10242c;
     --contact-text-muted: #415963;
 
-    --footer-bg: #ffffff;
-    --footer-border: #dfe8ec;
+    --footer-bg: #f8fafb;
+    --footer-border: #dae5ea;
     --footer-text: #5a707a;
     --footer-strong: #10242c;
 
@@ -775,7 +775,7 @@ img {
 }
 
 /* =========================================================
-   Skills Grid & Uniform Skill Buttons
+   Skills Grid (2-Top / 3-Bottom Bento + Uniform Skill Pills)
    ========================================================= */
 .skills-grid {
     display: flex;
@@ -798,6 +798,12 @@ img {
 .skill-card:hover {
     transform: translateY(-4px);
     border-color: var(--accent);
+}
+
+/* Top Row: 2 wider cards (Programming + Web & Backend) */
+.skills-grid .skill-card:nth-child(1),
+.skills-grid .skill-card:nth-child(2) {
+    flex: 0 1 calc((100% - 24px) / 2);
 }
 
 .skill-card-head {
@@ -844,7 +850,7 @@ img {
     border: 1px solid var(--border);
 }
 
-/* Larger, uniform 2-column buttons inside Technical Skills cards */
+/* Uniform 2-column pill buttons inside Technical Skills cards */
 .skill-card .tag-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1190,7 +1196,9 @@ img {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .skill-card {
+    .skills-grid .skill-card,
+    .skills-grid .skill-card:nth-child(1),
+    .skills-grid .skill-card:nth-child(2) {
         flex: 0 1 calc((100% - 24px) / 2);
     }
 
@@ -1256,7 +1264,9 @@ img {
 
 /* Small Mobile Skills Stacking */
 @media (max-width: 640px) {
-    .skill-card {
+    .skills-grid .skill-card,
+    .skills-grid .skill-card:nth-child(1),
+    .skills-grid .skill-card:nth-child(2) {
         flex: 1 1 100%;
     }
 }
