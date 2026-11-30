@@ -775,15 +775,17 @@ img {
 }
 
 /* =========================================================
-   Skills Grid
+   Skills Grid (3-2 Centered on Desktop, 2-2-1 Tablet, 1 Mobile)
    ========================================================= */
 .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
 }
 
 .skill-card {
+    flex: 0 1 calc((100% - 48px) / 3);
     min-width: 0;
     background-color: var(--bg-card);
     border: 1px solid var(--border);
@@ -798,47 +800,16 @@ img {
     border-color: var(--accent);
 }
 
-.skill-card-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
+@media (max-width: 960px) {
+    .skill-card {
+        flex: 0 1 calc((100% - 24px) / 2);
+    }
 }
 
-.skill-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    background-color: var(--accent-soft);
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 0.95rem;
-}
-
-.skill-card h3 {
-    font-size: 1.06rem;
-    font-weight: 700;
-}
-
-.tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tag {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    background-color: var(--bg-alt);
-    color: var(--text-secondary);
-    border: 1px solid var(--border);
+@media (max-width: 640px) {
+    .skill-card {
+        flex: 1 1 100%;
+    }
 }
 
 /* =========================================================
