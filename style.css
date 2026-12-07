@@ -562,6 +562,7 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    white-space: nowrap;
     font-size: 0.86rem;
     font-weight: 600;
     color: var(--social-text);
@@ -570,6 +571,10 @@ img {
     background: var(--social-bg);
     border: 1px solid var(--social-border);
     transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.social-pill svg {
+    flex-shrink: 0;
 }
 
 .social-pill:hover {
